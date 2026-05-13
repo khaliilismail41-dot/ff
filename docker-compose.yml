@@ -1,0 +1,25 @@
+services:
+  server:
+    build: ./server
+    container_name: ecommerce-server
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./server/ecommerce.db:/app/ecommerce.db
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+    restart: always
+
+  client:
+    build: ./client
+    container_name: ecommerce-client
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    restart: always
+
+networks:
+  default:
+    name: ecommerce-network
